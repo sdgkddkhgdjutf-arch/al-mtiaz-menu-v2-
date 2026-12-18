@@ -1,3 +1,5 @@
+
+html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -7,12 +9,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background: #0d0d0d;
-      color: #f5f5f5;
-      margin: 0;
-    }
+    body { font-family: 'Cairo', sans-serif; background: #0d0d0d; color: #f5f5f5; margin: 0; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -25,16 +22,12 @@
         <p class="text-xs text-neutral-400">اختر الفرع وأضف طلبك إلى السلة</p>
       </div>
       <div class="grid grid-cols-2 gap-2 sm:flex">
-        <button id="branchMasa" onclick="setBranch('masa')" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">
-          مول الماسة (0924523765)
-        </button>
-        <button id="branchHayat" onclick="setBranch('hayat')" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-300 border border-[#333]">
-          مول الحياة (0944709375)
-        </button>
+        <button id="branchMasa" onclick="setBranch('masa')" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">مول الماسة (0924523765)</button>
+        <button id="branchHayat" onclick="setBranch('hayat')" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200">مول الحياة (0944709375)</button>
       </div>
     </div>
     <div class="max-w-5xl mx-auto px-4 pb-3 flex flex-col gap-2">
-      <input id="searchInput" oninput="renderMenu()" type="text" placeholder="ابحث عن صنف..." class="w-full bg-[#1b1b1b] border border-[#2c2c2c] rounded-xl px-4 py-2 text-sm text-white outline-none focus:border-red-500" />
+      <input id="searchInput" oninput="renderMenu()" type="text" placeholder="ابحث عن صنف..." class="w-full bg-[#1b1b1b] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white outline-none" />
       <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
     </div>
   </header>
@@ -47,13 +40,11 @@
         <div class="text-sm font-extrabold text-white">السلة: <span id="cartCount">0</span> أصناف</div>
         <div class="text-xs text-amber-400 font-bold">الإجمالي: <span id="cartTotal">0</span> د.ل</div>
       </div>
-      <button onclick="toggleCartModal(true)" class="bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-extrabold">
-        إتمام الطلب
-      </button>
+      <button onclick="toggleCartModal(true)" class="bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold">إتمام الطلب</button>
     </div>
   </div>
 
-  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/75 flex items-end sm:items-center justify-center p-0 sm:p-4">
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/75 items-end sm:items-center justify-center p-0 sm:p-4">
     <div class="bg-[#171717] border border-[#2d2d2d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
         <h2 class="text-base font-black text-white">ملخص الطلب</h2>
@@ -63,12 +54,8 @@
       <input id="customerName" type="text" placeholder="الاسم (اختياري)" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
       <input id="customerAddress" type="text" placeholder="العنوان / المنطقة في بنغازي" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        <a id="waMasaBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl text-sm">
-          إرسال لفرع مول الماسة
-        </a>
-        <a id="waHayatBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl text-sm">
-          إرسال لفرع مول الحياة
-        </a>
+        <a id="waMasaBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الماسة</a>
+        <a id="waHayatBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الحياة</a>
       </div>
     </div>
   </div>
@@ -80,19 +67,472 @@
     };
     const MENU = [
       { id: 'maqlooba', title: 'المقلوبة', items: [
-        { id: 'm1', name: 'مقلوبة مرجريتا', price: 30 },
+        { id: 'm1', name: 'مقلوبة مرجرينا', price: 30 },
         { id: 'm2', name: 'مقلوبة أجبان', price: 35 },
         { id: 'm3', name: 'مقلوبة دجاج', price: 35 },
         { id: 'm4', name: 'مقلوبة مفروم', price: 45 },
         { id: 'm5', name: 'مقلوبة مشكلة', price: 50 }
       ]},
       { id: 'pizza', title: 'البيتزا', items: [
-        { id: 'p1', name: 'بيتزا مرجريتا', price: 35 },
+        { id: 'p1', name: 'بيتزا مرجرينا', price: 35 },
         { id: 'p2', name: 'بيتزا دجاج', price: 45 },
         { id: 'p3', name: 'بيتزا مفروم', price: 50 },
         { id: 'p4', name: 'بيتزا مشكلة', price: 60 }
       ]},
       { id: 'sandwiches', title: 'السندوتشات والبوكسات', items: [
         { id: 's1', name: 'زنجر', price: 13 },
-        { id: 's2', name: 'تويستر', price: 13 },
-        { id: 's3', name: 'بوكس زنجر', price: 2
+        { id: 's2', name: 'تويستر', price: 13 }
+      ]}
+    ];
+
+    let activeBranch = 'masa';
+    let activeTab = 'all';
+    const cart = {};
+
+    function setBranch(branch) {
+      activeBranch = branch;
+      document.getElementById('branchMasa').className = branch === 'masa' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      document.getElementById('branchHayat').className = branch === 'hayat' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      updateWhatsAppLinks();
+    }
+
+    function renderTabs() {
+      const tabs = [{ id: 'all', title: 'الكل' }, ...MENU];
+      document.getElementById('tabs').innerHTML = tabs.map(t =>
+        `<button onclick="activeTab='${t.id}';renderTabs();renderMenu();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${activeTab === t.id ? 'bg-red-600 text-white' : 'bg-[#222] text-neutral-300'}">${t.title}</button>`
+      ).join('');
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sections = MENU.filter(sec => activeTab === 'all' || sec.id === activeTab).map(sec => {
+        const items = sec.items.filter(it => !q || it.name.toLowerCase().includes(q));
+        if (!items.length) return '';
+        return `<section><h2 class="text-base font-black text-white mb-3 border-r-4 border-red-600 pr-2">${sec.title}</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${items.map(it => {
+          const qty = cart[it.id]?.qty || 0;
+          return `<div class="bg-[#161616] border border-[#262626] rounded-2xl p-3.5 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">${it.name}</div><div class="text-xs text-amber-400 font-bold mt-1">${it.price} د.ل</div></div><div class="flex items-center gap-2">${qty ? `<button onclick="changeQty('${it.id}',-1)" class="w-8 h-8 rounded-lg bg-[#262626] text-white font-bold">-</button><span class="text-sm font-bold w-5 text-center">${qty}</span>` : ''}<button onclick="addItem('${it.id}')" class="px-3 h-8 rounded-lg bg-red-600 text-white text-xs font-bold">إضافة</button></div></div>`;
+        }).join('')}</div></section>`;
+      }).join('');
+      document.getElementById('menuRoot').innerHTML = sections || '<p class="text-center text-neutral-400 py-10">لا توجد أصناف مطابقة.</p>';
+    }
+
+    function findItem(id) {
+      for (const sec of MENU) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function addItem(id) {
+      const item = findItem(id);
+      if (!item) return;
+      cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...item, qty: 1 };
+      updateCartUI();
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      updateCartUI();
+      renderMenu();
+    }
+
+    function buildWaUrl(branchKey) {
+      const b = BRANCHES[branchKey];
+      const name = (document.getElementById('customerName').value || '').trim();
+      const addr = (document.getElementById('customerAddress').value || '').trim();
+      const lines = Object.values(cart).map(i => `- ${i.name} × ${i.qty} = ${i.price * i.qty} د.ل`);
+      const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+      const text = [`طلب جديد - منيو الامتياز (${b.name})`, name ? `الاسم: ${name}` : '', addr ? `العنوان: ${addr}` : '', ...lines, `الإجمالي: ${total} د.ل`].filter(Boolean).join('\n');
+      return `https://wa.me/${b.phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function updateWhatsAppLinks() {
+      document.getElementById('waMasaBtn').href = buildWaUrl('masa');
+      document.getElementById('waHayatBtn').href = buildWaUrl('hayat');
+    }
+
+    function updateCartUI() {
+      const list = Object.values(cart);
+      const count = list.reduce((s, i) => s + i.qty, 0);
+      const total = list.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartItems').innerHTML = list.length ? list.map(i => `<div class="flex justify-between items-center bg-[#111] p-2.5 rounded-xl text-sm"><span>${i.name} × ${i.qty}</span><span class="text-amber-400 font-bold">${i.price * i.qty} د.ل</span></div>`).join('') : '<p class="text-neutral-400 text-sm">السلة فارغة.</p>';
+      updateWhatsAppLinks();
+    }
+
+    function toggleCartModal(open) {
+      const m = document.getElementById('cartModal');
+      m.classList.toggle('hidden', !open);
+      m.classList.toggle('flex', open);
+      updateWhatsAppLinks();
+    }
+
+    renderTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منيو الامتياز | بنغازي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #0d0d0d; color: #f5f5f5; margin: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-32">
+  <header class="sticky top-0 z-30 bg-[#141414]/95 backdrop-blur border-b border-[#262626]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-black text-white">الامتياز <span class="text-red-500 text-sm">| بنغازي</span></h1>
+        <p class="text-xs text-neutral-400">اختر الفرع وأضف طلبك إلى السلة</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 sm:flex">
+        <button id="branchMasa" onclick="setBranch('masa')" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">مول الماسة (0924523765)</button>
+        <button id="branchHayat" onclick="setBranch('hayat')" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200">مول الحياة (0944709375)</button>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex flex-col gap-2">
+      <input id="searchInput" oninput="renderMenu()" type="text" placeholder="ابحث عن صنف..." class="w-full bg-[#1b1b1b] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white outline-none" />
+      <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <main id="menuRoot" class="max-w-5xl mx-auto px-4 pt-5 space-y-8"></main>
+
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#161616] border-t border-[#2b2b2b] p-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-sm font-extrabold text-white">السلة: <span id="cartCount">0</span> أصناف</div>
+        <div class="text-xs text-amber-400 font-bold">الإجمالي: <span id="cartTotal">0</span> د.ل</div>
+      </div>
+      <button onclick="toggleCartModal(true)" class="bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold">إتمام الطلب</button>
+    </div>
+  </div>
+
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/75 items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#171717] border border-[#2d2d2d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-white">ملخص الطلب</h2>
+        <button onclick="toggleCartModal(false)" class="text-neutral-400 hover:text-white text-sm font-bold">إغلاق</button>
+      </div>
+      <div id="cartItems" class="space-y-2"></div>
+      <input id="customerName" type="text" placeholder="الاسم (اختياري)" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
+      <input id="customerAddress" type="text" placeholder="العنوان / المنطقة في بنغازي" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a id="waMasaBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الماسة</a>
+        <a id="waHayatBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الحياة</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BRANCHES = {
+      masa: { name: 'مول الماسة', phone: '218924523765' },
+      hayat: { name: 'مول الحياة', phone: '218944709375' }
+    };
+    const MENU = [
+      { id: 'maqlooba', title: 'المقلوبة', items: [
+        { id: 'm1', name: 'مقلوبة مرجرينا', price: 30 },
+        { id: 'm2', name: 'مقلوبة أجبان', price: 35 },
+        { id: 'm3', name: 'مقلوبة دجاج', price: 35 },
+        { id: 'm4', name: 'مقلوبة مفروم', price: 45 },
+        { id: 'm5', name: 'مقلوبة مشكلة', price: 50 }
+      ]},
+      { id: 'pizza', title: 'البيتزا', items: [
+        { id: 'p1', name: 'بيتزا مرجرينا', price: 35 },
+        { id: 'p2', name: 'بيتزا دجاج', price: 45 },
+        { id: 'p3', name: 'بيتزا مفروم', price: 50 },
+        { id: 'p4', name: 'بيتزا مشكلة', price: 60 }
+      ]},
+      { id: 'sandwiches', title: 'السندوتشات والبوكسات', items: [
+        { id: 's1', name: 'زنجر', price: 13 },
+        { id: 's2', name: 'تويستر', price: 13 }
+      ]}
+    ];
+
+    let activeBranch = 'masa';
+    let activeTab = 'all';
+    const cart = {};
+
+    function setBranch(branch) {
+      activeBranch = branch;
+      document.getElementById('branchMasa').className = branch === 'masa' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      document.getElementById('branchHayat').className = branch === 'hayat' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      updateWhatsAppLinks();
+    }
+
+    function renderTabs() {
+      const tabs = [{ id: 'all', title: 'الكل' }, ...MENU];
+      document.getElementById('tabs').innerHTML = tabs.map(t =>
+        `<button onclick="activeTab='${t.id}';renderTabs();renderMenu();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${activeTab === t.id ? 'bg-red-600 text-white' : 'bg-[#222] text-neutral-300'}">${t.title}</button>`
+      ).join('');
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sections = MENU.filter(sec => activeTab === 'all' || sec.id === activeTab).map(sec => {
+        const items = sec.items.filter(it => !q || it.name.toLowerCase().includes(q));
+        if (!items.length) return '';
+        return `<section><h2 class="text-base font-black text-white mb-3 border-r-4 border-red-600 pr-2">${sec.title}</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${items.map(it => {
+          const qty = cart[it.id]?.qty || 0;
+          return `<div class="bg-[#161616] border border-[#262626] rounded-2xl p-3.5 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">${it.name}</div><div class="text-xs text-amber-400 font-bold mt-1">${it.price} د.ل</div></div><div class="flex items-center gap-2">${qty ? `<button onclick="changeQty('${it.id}',-1)" class="w-8 h-8 rounded-lg bg-[#262626] text-white font-bold">-</button><span class="text-sm font-bold w-5 text-center">${qty}</span>` : ''}<button onclick="addItem('${it.id}')" class="px-3 h-8 rounded-lg bg-red-600 text-white text-xs font-bold">إضافة</button></div></div>`;
+        }).join('')}</div></section>`;
+      }).join('');
+      document.getElementById('menuRoot').innerHTML = sections || '<p class="text-center text-neutral-400 py-10">لا توجد أصناف مطابقة.</p>';
+    }
+
+    function findItem(id) {
+      for (const sec of MENU) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function addItem(id) {
+      const item = findItem(id);
+      if (!item) return;
+      cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...item, qty: 1 };
+      updateCartUI();
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      updateCartUI();
+      renderMenu();
+    }
+
+    function buildWaUrl(branchKey) {
+      const b = BRANCHES[branchKey];
+      const name = (document.getElementById('customerName').value || '').trim();
+      const addr = (document.getElementById('customerAddress').value || '').trim();
+      const lines = Object.values(cart).map(i => `- ${i.name} × ${i.qty} = ${i.price * i.qty} د.ل`);
+      const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+      const text = [`طلب جديد - منيو الامتياز (${b.name})`, name ? `الاسم: ${name}` : '', addr ? `العنوان: ${addr}` : '', ...lines, `الإجمالي: ${total} د.ل`].filter(Boolean).join('\n');
+      return `https://wa.me/${b.phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function updateWhatsAppLinks() {
+      document.getElementById('waMasaBtn').href = buildWaUrl('masa');
+      document.getElementById('waHayatBtn').href = buildWaUrl('hayat');
+    }
+
+    function updateCartUI() {
+      const list = Object.values(cart);
+      const count = list.reduce((s, i) => s + i.qty, 0);
+      const total = list.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartItems').innerHTML = list.length ? list.map(i => `<div class="flex justify-between items-center bg-[#111] p-2.5 rounded-xl text-sm"><span>${i.name} × ${i.qty}</span><span class="text-amber-400 font-bold">${i.price * i.qty} د.ل</span></div>`).join('') : '<p class="text-neutral-400 text-sm">السلة فارغة.</p>';
+      updateWhatsAppLinks();
+    }
+
+    function toggleCartModal(open) {
+      const m = document.getElementById('cartModal');
+      m.classList.toggle('hidden', !open);
+      m.classList.toggle('flex', open);
+      updateWhatsAppLinks();
+    }
+
+    renderTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
+html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منيو الامتياز | بنغازي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Cairo', sans-serif; background: #0d0d0d; color: #f5f5f5; margin: 0; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-32">
+  <header class="sticky top-0 z-30 bg-[#141414]/95 backdrop-blur border-b border-[#262626]">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div>
+        <h1 class="text-xl font-black text-white">الامتياز <span class="text-red-500 text-sm">| بنغازي</span></h1>
+        <p class="text-xs text-neutral-400">اختر الفرع وأضف طلبك إلى السلة</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 sm:flex">
+        <button id="branchMasa" onclick="setBranch('masa')" class="px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white">مول الماسة (0924523765)</button>
+        <button id="branchHayat" onclick="setBranch('hayat')" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200">مول الحياة (0944709375)</button>
+      </div>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-3 flex flex-col gap-2">
+      <input id="searchInput" oninput="renderMenu()" type="text" placeholder="ابحث عن صنف..." class="w-full bg-[#1b1b1b] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white outline-none" />
+      <div id="tabs" class="flex gap-2 overflow-x-auto no-scrollbar"></div>
+    </div>
+  </header>
+
+  <main id="menuRoot" class="max-w-5xl mx-auto px-4 pt-5 space-y-8"></main>
+
+  <div class="fixed bottom-0 inset-x-0 z-40 bg-[#161616] border-t border-[#2b2b2b] p-3">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <div>
+        <div class="text-sm font-extrabold text-white">السلة: <span id="cartCount">0</span> أصناف</div>
+        <div class="text-xs text-amber-400 font-bold">الإجمالي: <span id="cartTotal">0</span> د.ل</div>
+      </div>
+      <button onclick="toggleCartModal(true)" class="bg-red-600 hover:bg-red-500 text-white px-5 py-2.5 rounded-xl text-sm font-bold">إتمام الطلب</button>
+    </div>
+  </div>
+
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-black/75 items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-[#171717] border border-[#2d2d2d] w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[88vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-white">ملخص الطلب</h2>
+        <button onclick="toggleCartModal(false)" class="text-neutral-400 hover:text-white text-sm font-bold">إغلاق</button>
+      </div>
+      <div id="cartItems" class="space-y-2"></div>
+      <input id="customerName" type="text" placeholder="الاسم (اختياري)" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
+      <input id="customerAddress" type="text" placeholder="العنوان / المنطقة في بنغازي" class="w-full bg-[#101010] border border-[#2d2d2d] rounded-xl px-3 py-2 text-sm text-white" />
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <a id="waMasaBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الماسة</a>
+        <a id="waHayatBtn" target="_blank" rel="noopener" class="text-center bg-emerald-600 hover:bg-emerald-500 text-white py-2.5 rounded-xl text-sm font-bold">إرسال لفرع مول الحياة</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const BRANCHES = {
+      masa: { name: 'مول الماسة', phone: '218924523765' },
+      hayat: { name: 'مول الحياة', phone: '218944709375' }
+    };
+    const MENU = [
+      { id: 'maqlooba', title: 'المقلوبة', items: [
+        { id: 'm1', name: 'مقلوبة مرجرينا', price: 30 },
+        { id: 'm2', name: 'مقلوبة أجبان', price: 35 },
+        { id: 'm3', name: 'مقلوبة دجاج', price: 35 },
+        { id: 'm4', name: 'مقلوبة مفروم', price: 45 },
+        { id: 'm5', name: 'مقلوبة مشكلة', price: 50 }
+      ]},
+      { id: 'pizza', title: 'البيتزا', items: [
+        { id: 'p1', name: 'بيتزا مرجرينا', price: 35 },
+        { id: 'p2', name: 'بيتزا دجاج', price: 45 },
+        { id: 'p3', name: 'بيتزا مفروم', price: 50 },
+        { id: 'p4', name: 'بيتزا مشكلة', price: 60 }
+      ]},
+      { id: 'sandwiches', title: 'السندوتشات والبوكسات', items: [
+        { id: 's1', name: 'زنجر', price: 13 },
+        { id: 's2', name: 'تويستر', price: 13 }
+      ]}
+    ];
+
+    let activeBranch = 'masa';
+    let activeTab = 'all';
+    const cart = {};
+
+    function setBranch(branch) {
+      activeBranch = branch;
+      document.getElementById('branchMasa').className = branch === 'masa' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      document.getElementById('branchHayat').className = branch === 'hayat' ? 'px-3 py-2 rounded-xl text-xs font-bold bg-red-600 text-white' : 'px-3 py-2 rounded-xl text-xs font-bold bg-[#222] text-neutral-200';
+      updateWhatsAppLinks();
+    }
+
+    function renderTabs() {
+      const tabs = [{ id: 'all', title: 'الكل' }, ...MENU];
+      document.getElementById('tabs').innerHTML = tabs.map(t =>
+        `<button onclick="activeTab='${t.id}';renderTabs();renderMenu();" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap ${activeTab === t.id ? 'bg-red-600 text-white' : 'bg-[#222] text-neutral-300'}">${t.title}</button>`
+      ).join('');
+    }
+
+    function renderMenu() {
+      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+      const sections = MENU.filter(sec => activeTab === 'all' || sec.id === activeTab).map(sec => {
+        const items = sec.items.filter(it => !q || it.name.toLowerCase().includes(q));
+        if (!items.length) return '';
+        return `<section><h2 class="text-base font-black text-white mb-3 border-r-4 border-red-600 pr-2">${sec.title}</h2><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${items.map(it => {
+          const qty = cart[it.id]?.qty || 0;
+          return `<div class="bg-[#161616] border border-[#262626] rounded-2xl p-3.5 flex items-center justify-between gap-3"><div><div class="font-bold text-sm text-white">${it.name}</div><div class="text-xs text-amber-400 font-bold mt-1">${it.price} د.ل</div></div><div class="flex items-center gap-2">${qty ? `<button onclick="changeQty('${it.id}',-1)" class="w-8 h-8 rounded-lg bg-[#262626] text-white font-bold">-</button><span class="text-sm font-bold w-5 text-center">${qty}</span>` : ''}<button onclick="addItem('${it.id}')" class="px-3 h-8 rounded-lg bg-red-600 text-white text-xs font-bold">إضافة</button></div></div>`;
+        }).join('')}</div></section>`;
+      }).join('');
+      document.getElementById('menuRoot').innerHTML = sections || '<p class="text-center text-neutral-400 py-10">لا توجد أصناف مطابقة.</p>';
+    }
+
+    function findItem(id) {
+      for (const sec of MENU) {
+        const found = sec.items.find(i => i.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function addItem(id) {
+      const item = findItem(id);
+      if (!item) return;
+      cart[id] = cart[id] ? { ...cart[id], qty: cart[id].qty + 1 } : { ...item, qty: 1 };
+      updateCartUI();
+      renderMenu();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].qty += delta;
+      if (cart[id].qty <= 0) delete cart[id];
+      updateCartUI();
+      renderMenu();
+    }
+
+    function buildWaUrl(branchKey) {
+      const b = BRANCHES[branchKey];
+      const name = (document.getElementById('customerName').value || '').trim();
+      const addr = (document.getElementById('customerAddress').value || '').trim();
+      const lines = Object.values(cart).map(i => `- ${i.name} × ${i.qty} = ${i.price * i.qty} د.ل`);
+      const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+      const text = [`طلب جديد - منيو الامتياز (${b.name})`, name ? `الاسم: ${name}` : '', addr ? `العنوان: ${addr}` : '', ...lines, `الإجمالي: ${total} د.ل`].filter(Boolean).join('\n');
+      return `https://wa.me/${b.phone}?text=${encodeURIComponent(text)}`;
+    }
+
+    function updateWhatsAppLinks() {
+      document.getElementById('waMasaBtn').href = buildWaUrl('masa');
+      document.getElementById('waHayatBtn').href = buildWaUrl('hayat');
+    }
+
+    function updateCartUI() {
+      const list = Object.values(cart);
+      const count = list.reduce((s, i) => s + i.qty, 0);
+      const total = list.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total;
+      document.getElementById('cartItems').innerHTML = list.length ? list.map(i => `<div class="flex justify-between items-center bg-[#111] p-2.5 rounded-xl text-sm"><span>${i.name} × ${i.qty}</span><span class="text-amber-400 font-bold">${i.price * i.qty} د.ل</span></div>`).join('') : '<p class="text-neutral-400 text-sm">السلة فارغة.</p>';
+      updateWhatsAppLinks();
+    }
+
+    function toggleCartModal(open) {
+      const m = document.getElementById('cartModal');
+      m.classList.toggle('hidden', !open);
+      m.classList.toggle('flex', open);
+      updateWhatsAppLinks();
+    }
+
+    renderTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
